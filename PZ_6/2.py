@@ -4,10 +4,20 @@
 расположенные между элементами AK и AL, включая эти элементы.
 '''
 
-A = [10, 20, 30, 40, 50, 60, 70]
-K = 2
-L = 5
+N = int(input("Введите N: "))
+# Генерируем список из N элементов от 1 до N
+A = list(range(1, N + 1))
+print("Исходный список:", *A)
 
-A[K - 1 : L] = A[K - 1 : L][::-1]
+K = int(input("Введите K: "))
+L = int(input("Введите L: "))
 
-print(A)
+left = K - 1
+right = L - 1
+
+while left < right:
+  A[left], A[right] = A[right], A[left]
+  left += 1
+  right -= 1
+
+print("Результат:", *A)
