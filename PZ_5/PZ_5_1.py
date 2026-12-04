@@ -10,7 +10,6 @@ def horizontal_line(length, char='-'):
     line = ""
     i = 0
     while i < length:
-
         line += char
         i += 1
     return line

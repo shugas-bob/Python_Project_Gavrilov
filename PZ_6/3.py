@@ -3,11 +3,26 @@
 Обнулить все его локальные максимумы (то есть числа, большие своих соседей)
 '''
 
-A = [1, 5, 2, 8, 3, 9, 4]
-res = A.copy()
+import random
 
-for i in range(1, len(A) - 1):
-  if A[i - 1] < A[i] > A[i + 1]:
-    res[i] = 0
+while True:
+    try:
+        n = int(input("Введите размер списка N (N >= 3): "))
+        if n >= 3:
+            break
+        print("Для поиска соседей нужно минимум 3 элемента.")
+    except ValueError:
+        print("Ошибка! Введите целое число.")
 
-print(res)
+a = [random.randint(1, 50) for _ in range(n)]
+print("Исходный список: ", a)
+
+max_indices = []
+for i in range(1, n - 1):
+    if a[i] > a[i - 1] and a[i] > a[i + 1]:
+        max_indices.append(i)
+
+for idx in max_indices:
+    a[idx] = 0
+
+print("Результирующий список:", a)
