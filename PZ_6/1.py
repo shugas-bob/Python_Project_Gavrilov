@@ -4,12 +4,19 @@
 F1 = 1, F2 = 1, FK = FK-2 + FK-1, K = 3,4,... .
 '''
 
-n = int(input("Введите N (> 2): "))
+while True:
+    try:
+        n = int(input("Введите целое число N (N > 2): "))
+        if n > 2:
+            break
+        print("Число должно быть больше 2!")
+    except ValueError:
+        print("Ошибка! Введите целое число.")
 
-fib = [1,1]
+fib = [1, 1]
 
 while len(fib) < n:
     next_num = fib[-1] + fib[-2]
     fib.append(next_num)
 
-print(fib)
+print("Список чисел Фибоначчи:", fib)
